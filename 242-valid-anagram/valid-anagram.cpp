@@ -1,22 +1,16 @@
 class Solution {
 public:
     bool isAnagram(string s, string t) { 
-        unordered_map<char, int>mp;
-        if (s.size() != t.size()) {              // Step 1: Check string lengths
-            return false;
-        }
-        for(int i = 0; i < s.size(); i++) {            
-        // Step 2: Count characters in s
-            mp[s[i]]++;
-        }
-        for(int i = 0; i < t.size(); i++) {     
-        // Step 3: Decrease frequency using t
-            if (mp[t[i]] == 0) {
-                return false;
-            }
-            mp[t[i]]--;
-        }
+    if(s.length() !=  t.length())
+    return false;
+    sort(s.begin(), s.end());
+    sort(t.begin(), t.end());
+    if(s==t) {
         return true;
+    }
+    else{
+        return  false;
+    }
     }
 };    
 
